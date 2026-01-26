@@ -433,7 +433,7 @@ const PaperApp = () => {
               case 'journal':
                 return paper.journal === value;
               case 'year':
-                return paper.year === parseInt(value, 10); 
+                return String(paper.year) === String(value); 
               default:
                 return true;
             }
@@ -488,8 +488,8 @@ const PaperApp = () => {
 
             case 'year':
               // Sort by year descending, then date added
-              const yearA = a.year || 0;
-              const yearB = b.year || 0;
+              const yearA = parseInt(a.year, 10) || 0;
+              const yearB = parseInt(b.year, 10) || 0;
               if (yearA > yearB) return -1; // Descending year
               if (yearA < yearB) return 1;
               return compareDateAdded(); // Secondary sort
@@ -546,8 +546,9 @@ const PaperApp = () => {
       console.log("Fetching unique years...");
       // Directly await the promise returned by uniqueKeys()
       const years = await db.papers.orderBy('year').uniqueKeys();
-      setAvailableYears(years.sort((a, b) => b - a)); 
-      console.log(`Found ${years.length} unique years.`);
+      const normalizedYears = [...new Set(years.map(y => parseInt(y, 10)))].filter(y => !isNaN(y));
+      setAvailableYears(normalizedYears.sort((a, b) => b - a));
+      console.log(`Found ${normalizedYears.length} unique years.`);
 
     } catch (error) {
       console.error("Failed to fetch filter options from Dexie DB:", error);

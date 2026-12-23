@@ -140,12 +140,20 @@ async function refresh() { // coming back to the page: another device may have m
   if (JSON.stringify(r) !== JSON.stringify(st)) { st = r; draw(); }
 }
 function draw() {
-  pick = null; if (st.journals.length) return journals(); if (st.set && st.set.left.length) return paper(); if (st.quick.length && !st.waiting) return quick();
+  pick = null; if (st.journals.length) return journals(); if (st.set && st.set.left.length) return paper(); if (st.quick.length && !st.waiting && !(fin && st.set)) return quick();
   view = 'home'; top_(); var s = st.set, k = [], calm = s && s.total ? 'calm deep' : 'calm';
   if (s && s.total) k.push(el('h1', { textContent: 'Set done' }), el('div', { className: s.saved ? 'chart' : 'chart low', 'aria-hidden': 'true' }, bars(s).map(function (c, i) { return el('i', { className: c, style: 'animation-delay:' + i * 14 + 'ms' }); })), el('div', { className: 'tally' }, [count(s.saved, 'saved', 'k'), count(s.skipped, 'skipped', 's')]));
-  if (st.waiting) { k.push(el(k.length ? 'p' : 'h1', { textContent: plural(st.waiting, 'paper') + ' waiting.' })); return show(calm, k, [btn('', s ? 'Next set' : 'Start', function () { hold(this); load('nextSet'); }, { className: 'go' })]); }
+  if (s && s.total && st.github) k.push(el('p', { className: 'note', id: 'sent', role: 'status' }));
+  if (st.github) setTimeout(sendout, 0);
+  if (st.waiting) { k.push(el(k.length ? 'p' : 'h1', { textContent: plural(st.waiting, 'paper') + ' waiting.' })); return show(calm, k, [btn('', s ? 'Next set' : 'Start', function () { fin = false; hold(this); load('nextSet'); }, { className: 'go' })]); }
+  if (st.quick.length) { k.push(el('p', { textContent: plural(st.unsorted || st.quick.length, 'new title') + ' to sort.' })); return show(calm, k, [btn('', 'Quick pass', function () { fin = false; hold(this); load(); }, { className: 'go' })]); }
   if (!k.length) k.push(svg('water', '0 0 120 44', [6, 22, 38].map(function (y) { return 'M3 ' + y + 'q9.5-7 19 0t19 0t19 0t19 0t19 0t19 0'; })));
   k.push(el('h1', { className: 'lead', textContent: 'All caught up' }), el('p', { className: 'note', textContent: st.pending ? plural(st.pending, 'paper') + ' still being looked up.' : 'New papers appear here after your next alerts.' })); show(calm, k);
+}
+var sending = false, fin = false; // fin: a set was just finished here, so its summary is shown before anything else
+async function sendout() { // after a set: send it to the public site and say what happened
+  function tell(t) { if ($('sent')) $('sent').textContent = t; } if (sending) return tell('Sending to your site…'); sending = true; tell('Sending to your site…');
+  try { await settled(); var r = await rpc('publish'), n = r.added + r.changed + r.removed; tell(r.off ? '' : n ? plural(n, 'paper') + ' updated on your site.' : 'Your site is up to date.'); } catch (e) { tell('Not sent to your site yet: ' + (e.message || e) + '. It will be tried again within the hour.'); } sending = false;
 }
 function count(n, w, c) { return el('div', {}, [el('p', { className: 'big ' + c, textContent: n }), el('div', { className: 'note', textContent: w })]); }
 function drop(item) { // take one card out of a list; the others glide into its place
@@ -169,7 +177,7 @@ function quick() {
 function safe(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
 function paper() {
   view = 'paper'; top_(); var s = st.set, p = s.left[0], wide = WIDE.matches, who = (p.authors || []).map(function (a) { return (a.first_name + ' ' + a.last_name).trim(); });
-  function done(choice, x, dx) { leave(choice, dx || 0); push('decide', Object.assign({ key: p.key, choice: choice, device: 'web' }, x)); s.left.shift(); s[choice]++; draw(); }
+  function done(choice, x, dx) { leave(choice, dx || 0); push('decide', Object.assign({ key: p.key, choice: choice, device: 'web' }, x)); s.left.shift(); s[choice]++; fin = !s.left.length; draw(); }
   function save(t, abs) { done('saved', { topic: t, abstract: abs }); }
   function skip_(dx) { done('skipped', null, dx); }
   function add() { if (pop) return; pick = p.key; topic(p, save); }
@@ -228,7 +236,7 @@ function history_(q, stay) {
     show('plain', [el('h1', { textContent: 'History' }), el('div', { className: 'find' }, [field('find', s)]), el('div', { className: 'rows' }, L.length ? L.map(function (p) {
       function to(c, x) { push('decide', Object.assign({ key: p.key, choice: c, change: true, device: 'web' }, x)); history_(q, true); }
       var add = function () { topic(p, function (t, a) { to('saved', { topic: t, abstract: a }); }); }, saved = p.status === 'saved';
-      return el('div', { className: 'item' }, [el('div', { textContent: p.title }), el('div', { className: 'note ' + p.status }, [icon(saved ? 'check' : 'x'), saved ? 'Saved · ' + nice(p.topic) : 'Skipped']), el('div', { className: 'acts' }, saved ? [btn('', 'Change topic', add), btn('', 'Skip instead', function () { to('skipped'); })] : [btn('', 'Add instead', add)])]);
+      return el('div', { className: 'item' }, [el('div', { textContent: p.title }), el('div', { className: 'note ' + p.status }, [icon(saved ? 'check' : 'x'), saved ? 'Saved · ' + nice(p.topic) + (p.sent ? ' · on your site' : '') : 'Skipped']), el('div', { className: 'acts' }, saved ? [btn('', 'Change topic', add), btn('', 'Skip instead', function () { to('skipped'); })] : [btn('', 'Add instead', add)])]);
     }) : [el('p', { className: 'none', textContent: q ? 'No titles match.' : 'Nothing here yet.' })])], [btn('', 'Hidden papers', hidden_), btn('', 'Back to review', function () { hold(this); load(); }, { className: 'go' })], null, stay);
   });
 }

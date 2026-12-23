@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Paper review</title><style>
+:root{color-scheme:light;--goink:#fff;--fade:#e9f0f100;--shade:#14292f55;--mist:#e9f0f1;--sheet:#fff;--ink:#14292f;--dim:#55696f;--line:#cfdcde;--lake:#0e5366;--deep:#0a3c4a;--sand:#c98a2b;--read:"Iowan Old Style","Charter","Source Serif 4",Georgia,serif}
+:root[data-theme=dark]{color-scheme:dark;--mist:#0f2329;--sheet:#173139;--ink:#e4eceb;--dim:#a3b7ba;--line:#2f4d56;--lake:#86cbd6;--deep:#a5dbe3;--sand:#e2ae5c;--goink:#0c2228;--fade:#0f232900;--shade:#0008}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:116px}
+main{max-width:700px;margin:auto;padding:6px 14px 20px}header{display:flex;gap:4px;align-items:center;min-height:52px;padding:0 4px;color:var(--dim)}header span{flex:1}header b{color:var(--ink);font-weight:650}
+.sheet{background:var(--sheet);border-radius:14px;padding:22px 20px 18px;box-shadow:0 1px 2px #14292f14,0 10px 28px -18px var(--shade)}
+.ticks{display:flex;gap:3px;margin:0 4px 14px}.ticks i{flex:1;height:6px;border-radius:3px;background:var(--line)}.ticks .s{background:var(--sand)}.ticks .k{background:var(--lake)}
+h1{font:600 25px/1.28 var(--read);margin:0 0 10px;overflow-wrap:anywhere;text-wrap:pretty}.jr{color:var(--lake);font-weight:650;margin:0 0 8px}.by{color:var(--dim);font-size:15px;margin:0 0 16px}
+p{margin:0 0 14px;overflow-wrap:anywhere}.abs{font:18px/1.62 var(--read);margin-bottom:18px}.note{color:var(--dim);font-size:15px}.big{font:600 46px/1.1 var(--read);color:var(--lake);margin:0}.tally{display:flex;gap:36px;margin:10px 0 18px}
+button,input,textarea,a.b{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px 15px;min-height:44px}button,a.b{cursor:pointer;text-decoration:none;display:inline-block;font-weight:550}button:active,a.b:active{background:var(--mist)}button:disabled{opacity:.55}
+.go{background:var(--lake);color:var(--goink);border-color:var(--lake)}.go:active{background:var(--deep)}.link{background:none;border:0;padding:8px 10px;color:var(--lake)}:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+footer{position:fixed;inset:auto 0 0;background:linear-gradient(var(--fade),var(--mist) 26%);padding:26px 14px calc(14px + env(safe-area-inset-bottom))}footer div{max-width:672px;margin:auto;display:flex;gap:10px}footer button{flex:1;min-height:54px;font-size:17px;border-radius:13px}
+label.row{display:flex;gap:13px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font:17px/1.42 var(--read)}label.row input{min-height:0;width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--sand)}label.row:has(:checked) div{color:var(--dim);text-decoration:line-through}
+.item{padding:14px 0 4px;border-top:1px solid var(--line)}.item>:first-child{font:600 17px/1.4 var(--read)}.item .note{margin:4px 0 0}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input[type=text],textarea{width:100%}h2{font:650 16px/1.4 system-ui,sans-serif;color:var(--lake);margin:26px 0 8px}#msg{color:#9c2f1f;margin:0 4px}#msg:not(:empty){padding-bottom:10px}
+aside h2{margin:0 0 10px}aside .acts{margin:14px 0 0;gap:7px}aside .acts button{padding:7px 12px;min-height:38px;font-size:15px}aside #skip{width:100%;min-height:52px;font-size:17px;margin-bottom:22px}.keys{margin:20px 0 0;color:var(--dim);font-size:14px}kbd{font:600 13px system-ui,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:5px}.keys span{margin-right:14px;white-space:nowrap}
+@media(min-width:1000px){main{max-width:1240px;padding:10px 32px 28px}body.side{padding-bottom:0}body.side #app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 24px;align-items:start}body.side .ticks{grid-column:1/-1}body.side aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px}.abs{max-width:68ch;font-size:19px}.paper h1{max-width:30ch;font-size:32px}
+.groups{columns:2;column-gap:44px}.group{break-inside:avoid;padding-bottom:18px}.group h2{margin-top:0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.rows .item{display:grid;grid-template-columns:1fr auto;column-gap:28px}.rows .item .acts{grid-column:2;grid-row:1/span 2;align-self:center;margin:0 0 10px}footer div{max-width:1176px;justify-content:flex-end}footer button{flex:0 0 260px}}
+@media(min-width:720px){.sheet{padding:34px 38px 28px}h1{font-size:29px}}@media(prefers-reduced-motion:no-preference){.sheet{animation:in .18s ease-out}@keyframes in{from{opacity:.3;transform:translateY(5px)}}}
+</style></head><body><main><header><span id="top" aria-live="polite">Loading…</span><button class="link" id="undo" hidden>Undo</button><button class="link" id="hist">History</button><button class="link" id="theme"></button></header><div id="msg" role="alert"></div><div id="app"></div></main><footer hidden><div id="foot"></div></footer>
+<script>
+var st = null, pick = null, wait = [], busy = false, view = '', $ = function (i) { return document.getElementById(i); };
+var KEY = '__KEY__', API = '__API__', via = null, OUTSIDE = API.indexOf('__') === 0;
+// Hosted outside Google: the page itself holds nothing private. The link you paste once stays on this device.
+function connect(t) { var m = String(t || '').match(/\/s\/([\w-]{20,})\/exec\?(?:.*&)?k=(\w{32,})/) || String(t || '').match(/^#([\w-]{20,})\.(\w{32,})$/); if (!m) return false; API = 'https://script.google.com/macros/s/' + m[1] + '/exec'; KEY = m[2]; var h = '#' + m[1] + '.' + m[2]; try { localStorage.setItem('queue', h); } catch (e) { } if (location.hash !== h) history.replaceState(null, '', h); return true; }
+function ask(m) {
+  $('hist').hidden = true; $('top').textContent = 'Paper review'; say(m); var i = el('input', { type: 'text', placeholder: 'https://script.google.com/…/exec?k=…', 'aria-label': 'Your private link', autocomplete: 'off', autocapitalize: 'none', spellcheck: false });
+  function go() { if (!connect(i.value.trim())) return say('That is not the full link. It must contain /exec?k= and your code.'); $('hist').hidden = false; load(); }
+  i.onkeydown = function (e) { if (e.key === 'Enter') go(); }; show([el('h1', { textContent: 'Connect this device' }), el('p', { textContent: 'Paste your private Google link once. After that, bookmark this page.' }), i], [el('button', { className: 'go', textContent: 'Connect', on: go })]);
+}
+function direct(a, x) { // no cookies are sent, so the browser's Google accounts cannot interfere
+  return fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ token: KEY, action: a, args: x || {} }) }).then(function (r) { return r.json(); }).then(function (o) { if (o.error) { var e = new Error(o.error); e.reply = true; throw e; } return o.result; });
+}
+function inside(a, x) { return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(no).rpc(KEY, a, x || {}); }); }
+async function rpc(a, x) { // the first call (only reads) finds out which way works here
+  if (via) return via(a, x);
+  try { var r = await direct(a, x); via = direct; return r; } catch (e) { if (e.reply || !(window.google && google.script)) throw e; }
+  var q = await inside(a, x); via = inside; return q;
+}
+function el(t, x, kids) { var e = document.createElement(t); Object.keys(x || {}).forEach(function (k) { if (k === 'on') e.onclick = x.on; else if (k in e) e[k] = x[k]; else e.setAttribute(k, x[k]); }); (kids || []).forEach(function (c) { if (c) e.append(c); }); return e; }
+function say(m) { $('msg').textContent = m || ''; }
+var WIDE = matchMedia('(min-width:1000px)');
+function show(kids, foot, side) { document.body.className = side ? 'side' : ''; var out = kids.filter(function (k) { return k && k.className === 'ticks'; }), sheet = el('div', { className: 'sheet' }, kids.filter(function (k) { return k && k.className !== 'ticks'; })); if (side) sheet.className = 'sheet paper'; $('app').replaceChildren.apply($('app'), out.concat(sheet, side ? el('aside', { className: 'sheet', 'aria-label': 'Your choice' }, side) : [])); $('foot').replaceChildren.apply($('foot'), foot || []); document.querySelector('footer').hidden = !(foot && foot.length); scrollTo(0, 0); }
+function ticks(s) { var a = []; for (var i = 0; i < s.total; i++) a.push(el('i', { className: i < s.saved ? 'k' : i < s.saved + s.skipped ? 's' : '' })); return el('div', { className: 'ticks', role: 'img', 'aria-label': s.saved + ' saved, ' + s.skipped + ' skipped, ' + s.left.length + ' left' }, a); }
+function count(n, w) { return el('div', {}, [el('p', { className: 'big', textContent: n }), el('div', { className: 'note', textContent: w })]); }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function top_() {
+  var s = st && st.set, t = $('top'); $('undo').hidden = !(st && (st.canUndo || wait.length));
+  var sync = wait.length ? ' · saving ' + wait.length : ''; t.replaceChildren(); if (view === 'paper' && s) t.append(el('b', { textContent: (s.total - s.left.length + 1) + ' of ' + s.total }), sync); else t.append('Paper review' + sync);
+}
+// Each tap moves on at once; saving happens behind it and retries when the connection is back.
+function push(a, x) { wait.push([a, x]); st.canUndo = true; top_(); pump(); }
+async function pump() {
+  if (busy) return; busy = true;
+  while (wait.length) { try { await rpc(wait[0][0], wait[0][1]); wait.shift(); say(''); top_(); } catch (e) { var m = String(e && e.message || e); if (/not found|Choose a topic|cannot be changed|Unknown/.test(m)) { wait.shift(); say('Not saved: ' + m); top_(); continue; } say('Not saved yet. Trying again; keep this page open.'); await new Promise(function (r) { setTimeout(r, 4000); }); } }
+  busy = false;
+}
+async function settled() { while (busy || wait.length) { pump(); await new Promise(function (r) { setTimeout(r, 150); }); } }
+async function load(a) { try { await settled(); st = await rpc(a || 'state'); say(''); draw(); } catch (e) { if (OUTSIDE && e.message === 'Not allowed') return ask('That code no longer works. Paste your current link.'); say('Could not load: ' + (e.message || e)); show([el('p', { textContent: 'Nothing is lost. Your choices are saved.' }), el('button', { textContent: 'Try again', on: function () { load(a); } })]); } }
+function draw() {
+  pick = null; if (st.journals.length) return journals(); if (st.set && st.set.left.length) return paper(); if (st.quick.length && !st.waiting) return quick();
+  view = 'home'; top_(); var s = st.set, k = [];
+  if (s && s.total) k.push(el('h1', { textContent: 'Set done' }), el('div', { className: 'tally' }, [count(s.saved, 'saved'), count(s.skipped, 'skipped')]));
+  if (st.waiting) { k.push(el('p', { textContent: plural(st.waiting, 'paper') + ' waiting.' })); return show(k, [el('button', { className: 'go', textContent: s ? 'Next set' : 'Start', on: function () { load('nextSet'); } })]); }
+  k.push(el('h1', { textContent: 'All caught up' }), el('p', { className: 'note', textContent: st.pending ? plural(st.pending, 'paper') + ' still being looked up.' : 'New papers appear here after your next alerts.' })); show(k);
+}
+function journals() {
+  view = 'journals'; top_(); show([el('h1', { textContent: 'New journals' }), el('p', { className: 'note', textContent: 'Keep shows its papers. Avoid hides the journal from now on.' }), el('div', { className: 'cards' }, st.journals.map(function (j) {
+    function go(rule) { return function () { push('journal', { name: j.name, rule: rule, device: 'web' }); st.journals = st.journals.filter(function (x) { return x !== j; }); if (st.journals.length) journals(); else load(); }; }
+    return el('div', { className: 'item' }, [el('b', { textContent: j.name }), el('p', { className: 'note', textContent: j.titles.slice(0, 2).join(' / ') }), el('div', { className: 'acts' }, [el('button', { textContent: 'Keep', on: go('keep') }), el('button', { textContent: 'Avoid', on: go('avoid') })])]);
+  }))]);
+}
+function quick() {
+  view = 'quick'; top_(); var last = '', rows = [], b = el('button', { className: 'go' }), all = st.quick, box = [];
+  function n() { var c = box.filter(function (x) { return x.checked; }).length; b.textContent = c ? 'Skip ' + c + ', read ' + (all.length - c) : 'Read all ' + all.length; }
+  all.forEach(function (p) { if (p.journal !== last) rows.push(el('div', { className: 'group' }, [el('h2', { textContent: last = p.journal })])); var c = el('input', { type: 'checkbox', value: p.key }); c.onchange = n; box.push(c); rows[rows.length - 1].append(el('label', { className: 'row' }, [c, el('div', { textContent: p.title })])); });
+  b.onclick = function () { b.disabled = true; push('quick', { shown: all.map(function (p) { return p.key; }), skip: box.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), device: 'web' }); load('nextSet'); };
+  show([el('h1', { textContent: 'Quick pass' }), el('p', { className: 'note', textContent: 'Tick what you clearly do not want. You will read the rest one by one.' + (st.unsorted > all.length ? ' ' + (st.unsorted - all.length) + ' more after these.' : '') }), el('div', { className: 'groups' }, rows)], [b]); n();
+}
+function safe(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
+function paper() {
+  view = 'paper'; top_(); var s = st.set, p = s.left[0], who = (p.authors || []).map(function (a) { return (a.first_name + ' ' + a.last_name).trim(); });
+  function done(choice, x) { push('decide', Object.assign({ key: p.key, choice: choice, device: 'web' }, x)); s.left.shift(); s[choice]++; draw(); }
+  if (pick === p.key && !WIDE.matches) return topic(p, function (t, abs) { done('saved', { topic: t, abstract: abs }); });
+  var kids = [ticks(s), el('p', { className: 'jr', textContent: p.journal }), el('h1', { textContent: p.title }), el('p', { className: 'by', textContent: [p.year, who.slice(0, 4).join(', ') + (who.length > 4 ? ' +' + (who.length - 4) : '')].filter(Boolean).join(' · ') }),
+    el('p', { className: 'abs', textContent: p.abstract || p.snippet }), !p.abstract && el('p', { className: 'note', textContent: 'Short summary only. Open the paper to read the full abstract.' }),
+    el('div', { className: 'acts' }, [el('a', { className: 'b', href: safe(p.url), target: '_blank', rel: 'noopener noreferrer', textContent: 'Open paper' }), el('button', { textContent: 'Avoid this journal', on: function () { if (confirm('Hide all papers from ' + p.journal + '?')) { push('journal', { name: p.journal, rule: 'avoid', device: 'web' }); load(); } } })])],
+    skip = el('button', { id: 'skip', textContent: 'Skip', on: function () { done('skipped'); } });
+  if (!WIDE.matches) return show(kids, [skip, el('button', { id: 'add', className: 'go', textContent: 'Add', on: function () { pick = p.key; paper(); } })]);
+  var c = picker(p, function (t, abs) { done('saved', { topic: t, abstract: abs }); }), hint = function (k, t) { return el('span', {}, [el('kbd', { textContent: k }), t]); };
+  show(kids, [], [skip, el('h2', { textContent: 'Add to a topic' }), c.abs, el('p', {}, [c.q]), c.list, el('div', { className: 'keys' }, [hint('S', 'skip'), hint('A', 'add'), hint('O', 'open'), hint('U', 'undo')])]);
+}
+function picker(p, ok) {
+  var q = el('input', { id: 'topicq', type: 'text', placeholder: 'Type the first letters', autocomplete: 'off', autocapitalize: 'none', 'aria-label': 'Topic' }), list = el('div', { className: 'acts' }), abs = !p.abstract && el('textarea', { rows: 4, placeholder: 'Paste the abstract (optional)', 'aria-label': 'Abstract' }), first = null;
+  function fill() {
+    var v = q.value.trim().toLowerCase().replace(/\s+/g, '_'), m = st.topics.filter(function (t) { return t.indexOf(v) === 0; }); if (v) m = m.concat(st.topics.filter(function (t) { return t.indexOf(v) > 0; })); first = m[0] || v;
+    var k = m.map(function (t, i) { return el('button', { className: v && !i ? 'go' : '', textContent: t, on: function () { send(t); } }); }); if (v && st.topics.indexOf(v) < 0) k.push(el('button', { textContent: 'New topic: ' + v, on: function () { send(v); } })); list.replaceChildren.apply(list, k);
+  }
+  function send(t) { if (st.topics.indexOf(t) < 0) st.topics = st.topics.concat(t).sort(); pick = null; ok(t, abs ? abs.value.trim() : ''); }
+  q.oninput = fill; q.onkeydown = function (e) { if (e.key === 'Enter' && q.value.trim() && first) { e.preventDefault(); send(first); } if (e.key === 'Escape') { q.value = ''; fill(); q.blur(); } }; fill();
+  return { q: q, list: list, abs: abs };
+}
+function topic(p, ok) {
+  view = 'topic'; top_(); var c = picker(p, ok);
+  show([el('h1', { textContent: 'Choose a topic' }), el('p', { className: 'by', textContent: p.title }), c.abs, el('p', {}, [c.q]), c.list], [el('button', { textContent: 'Back', on: function () { pick = null; draw(); } })]); if (matchMedia('(pointer:fine)').matches) c.q.focus();
+}
+async function history_(q) {
+  view = 'history'; await settled(); var L; try { L = await rpc('history', { q: q || '' }); } catch (e) { return say('Could not load: ' + (e.message || e)); } top_();
+  var s = el('input', { type: 'text', value: q || '', placeholder: 'Search titles', 'aria-label': 'Search titles' }); s.onchange = function () { history_(s.value); };
+  show([el('h1', { textContent: 'History' }), el('p', {}, [s]), el('div', { className: 'rows' }, L.map(function (p) {
+    function to(c, x) { push('decide', Object.assign({ key: p.key, choice: c, change: true, device: 'web' }, x)); history_(q); }
+    var add = function () { topic(p, function (t, a) { to('saved', { topic: t, abstract: a }); }); };
+    return el('div', { className: 'item' }, [el('div', { textContent: p.title }), el('div', { className: 'note', textContent: p.status === 'saved' ? 'Saved · ' + p.topic : 'Skipped' }), el('div', { className: 'acts' }, p.status === 'saved' ? [el('button', { textContent: 'Change topic', on: add }), el('button', { textContent: 'Skip instead', on: function () { to('skipped'); } })] : [el('button', { textContent: 'Add instead', on: add })])]);
+  }))], [el('button', { textContent: 'Hidden papers', on: hidden_ }), el('button', { className: 'go', textContent: 'Back to review', on: function () { load(); } })]);
+}
+async function hidden_() {
+  view = 'hidden'; await settled(); var L; try { L = await rpc('hidden'); } catch (e) { return say('Could not load: ' + (e.message || e)); } top_();
+  show([el('h1', { textContent: 'Hidden papers' }), el('p', { className: 'note', textContent: 'Removed by your rules, newest first.' }), el('div', { className: 'rows' }, L.map(function (p) {
+    return el('div', { className: 'item' }, [el('a', { href: safe(p.url), target: '_blank', rel: 'noopener noreferrer', textContent: p.title, style: 'color:inherit' }), el('div', { className: 'note', textContent: p.reason }), el('div', { className: 'acts' }, [el('button', { textContent: 'Bring back', on: function () { push('restore', { key: p.key, device: 'web' }); this.closest('.item').remove(); } })])]);
+  }))], [el('button', { className: 'go', textContent: 'Back to review', on: function () { load(); } })]);
+}
+var theme = 'light'; try { theme = localStorage.getItem('theme') || 'light'; } catch (e) { }
+function paint() { document.documentElement.dataset.theme = theme; $('theme').textContent = theme === 'dark' ? 'Light' : 'Dark'; $('theme').setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme'); }
+$('theme').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', theme); } catch (e) { } paint(); }; paint();
+WIDE.onchange = function () { if (view === 'paper' || view === 'topic') { if (pick || view === 'paper') draw(); } };
+$('hist').onclick = function () { history_(); };
+$('undo').onclick = async function () { this.disabled = true; try { await settled(); await rpc('undo'); await load(); } catch (e) { say('Undo failed: ' + (e.message || e)); } this.disabled = false; };
+addEventListener('keydown', function (e) { if (e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'u' && !$('undo').hidden) $('undo').click(); if (view !== 'paper') return; var k = { s: 'skip', a: 'add' }[e.key]; if (k) { e.preventDefault(); if ($(k)) $(k).click(); else $('topicq').focus(); } if (e.key === 'o') document.querySelector('a.b').click(); });
+addEventListener('beforeunload', function (e) { if (wait.length) e.preventDefault(); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden && !wait.length && !pick && (view === 'paper' || view === 'home')) load(); }); // another device may have moved on
+var kept = ''; try { kept = localStorage.getItem('queue'); } catch (e) { }
+if (!OUTSIDE || connect(location.hash) || connect(kept)) load(); else ask();
+</script></body></html>

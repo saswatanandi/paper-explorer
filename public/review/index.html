@@ -157,7 +157,7 @@ function draw() {
 var sending = false, fin = false; // fin: a set was just finished here, so its summary is shown before anything else
 async function sendout() { // after a set: send it to the public site and say what happened
   function tell(t) { if ($('sent')) $('sent').textContent = t; } if (sending) return tell('Sending to your site…'); sending = true; tell('Sending to your site…');
-  try { await settled(); var r = await rpc('publish'), n = r.added + r.changed + r.removed; tell(r.off ? '' : n ? plural(n, 'paper') + ' updated on your site.' : 'Your site is up to date.'); } catch (e) { tell('Not sent to your site yet: ' + (e.message || e) + '. It will be tried again within the hour.'); } sending = false;
+  try { await settled(); var r = await rpc('publish'), n = st.set ? st.set.saved : 0; /* a successful send covers every choice, also those an hourly run sent earlier */ tell(r.off ? '' : n > 1 ? 'All ' + n + ' saved papers are on your site.' : n ? 'Your saved paper is on your site.' : 'Your site is up to date.'); } catch (e) { tell('Not sent to your site yet: ' + (e.message || e) + '. It will be tried again within the hour.'); } sending = false;
 }
 function count(n, w, c) { return el('div', {}, [el('p', { className: 'big ' + c, textContent: n }), el('div', { className: 'note', textContent: w })]); }
 function drop(item) { // take one card out of a list; the others glide into its place
